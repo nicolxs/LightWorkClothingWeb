@@ -3,9 +3,39 @@
   "id": "shop_page",
   "json": {
     "Main": {
+      "headline": {
+        "config": {
+          "label": "Headline",
+          "placeholder": "Shop All Pieces"
+        },
+        "type": "Text"
+      },
+      "subtitle": {
+        "config": {
+          "label": "Subtitle",
+          "placeholder": "Select your size, add to your bag, or order directly on WhatsApp."
+        },
+        "type": "Text"
+      },
+      "is_black_friday": {
+        "config": {
+          "default_value": false,
+          "label": "Black Friday Sale Mode",
+          "placeholder_false": "Off",
+          "placeholder_true": "On"
+        },
+        "type": "Boolean"
+      },
       "slices": {
         "config": {
-          "choices": {}
+          "choices": {
+            "hero_section": {
+              "type": "SharedSlice"
+            },
+            "product_catalogue": {
+              "type": "SharedSlice"
+            }
+          }
         },
         "fieldset": "Slice Zone",
         "type": "Slices"

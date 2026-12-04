@@ -11,6 +11,13 @@
       "imageUrl": "",
       "name": "Default",
       "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": "NEW DROP • WINDHOEK"
+          },
+          "type": "Text"
+        },
         "heroimage": {
           "config": {
             "constraint": {},
@@ -32,10 +39,31 @@
           "config": {
             "allowTargetBlank": true,
             "label": "subtext",
-            "multi": "heading3",
+            "multi": "heading3,paragraph",
             "placeholder": ""
           },
           "type": "StructuredText"
+        },
+        "cta_label": {
+          "config": {
+            "label": "Primary Button Label",
+            "placeholder": "Shop Collection"
+          },
+          "type": "Text"
+        },
+        "cta_link": {
+          "config": {
+            "label": "Primary Button Path",
+            "placeholder": "/shop-page"
+          },
+          "type": "Text"
+        },
+        "secondary_cta_label": {
+          "config": {
+            "label": "Secondary WhatsApp Button Label",
+            "placeholder": "Order on WhatsApp"
+          },
+          "type": "Text"
         }
       },
       "version": "initial"

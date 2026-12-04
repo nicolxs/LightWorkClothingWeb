@@ -9,9 +9,106 @@
         },
         "type": "UID"
       },
+      "product_name": {
+        "config": {
+          "label": "Product Name",
+          "placeholder": "e.g. Heavyweight Boxy Tee"
+        },
+        "type": "Text"
+      },
+      "category": {
+        "config": {
+          "label": "Category",
+          "placeholder": "e.g. Tees, Hoodies, Caps, Outerwear"
+        },
+        "type": "Text"
+      },
+      "price": {
+        "config": {
+          "label": "Price (N$)",
+          "placeholder": "450"
+        },
+        "type": "Number"
+      },
+      "sale_price": {
+        "config": {
+          "label": "Sale Price (N$)",
+          "placeholder": "350"
+        },
+        "type": "Number"
+      },
+      "is_on_sale": {
+        "config": {
+          "default_value": false,
+          "label": "On Sale",
+          "placeholder_false": "No",
+          "placeholder_true": "Yes"
+        },
+        "type": "Boolean"
+      },
+      "sku": {
+        "config": {
+          "label": "SKU",
+          "placeholder": "LW-TEE-001"
+        },
+        "type": "Text"
+      },
+      "sizes": {
+        "config": {
+          "label": "Available Sizes (comma-separated)",
+          "placeholder": "S, M, L, XL"
+        },
+        "type": "Text"
+      },
+      "in_stock": {
+        "config": {
+          "default_value": true,
+          "label": "In Stock",
+          "placeholder_false": "Sold Out",
+          "placeholder_true": "In Stock"
+        },
+        "type": "Boolean"
+      },
+      "featured_image": {
+        "config": {
+          "constraint": {},
+          "label": "Featured Image",
+          "thumbnails": []
+        },
+        "type": "Image"
+      },
+      "gallery": {
+        "config": {
+          "fields": {
+            "image": {
+              "config": {
+                "constraint": {},
+                "label": "Image",
+                "thumbnails": []
+              },
+              "type": "Image"
+            }
+          },
+          "label": "Product Gallery"
+        },
+        "type": "Group"
+      },
+      "description": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Description",
+          "multi": "paragraph,strong,em,list-item",
+          "placeholder": "Fabric weight, fit details, care instructions..."
+        },
+        "type": "StructuredText"
+      },
       "slices": {
         "config": {
-          "choices": {}
+          "choices": {
+            "product_catalogue": {
+              "type": "SharedSlice"
+            }
+          }
         },
         "fieldset": "Slice Zone",
         "type": "Slices"

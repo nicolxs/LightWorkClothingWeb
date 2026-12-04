@@ -8,6 +8,9 @@
           "choices": {
             "hero_section": {
               "type": "SharedSlice"
+            },
+            "product_catalogue": {
+              "type": "SharedSlice"
             }
           }
         },

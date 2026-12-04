@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#141416"/>
+  <rect x="48" y="48" width="704" height="904" stroke="#27272A" stroke-width="2"/>
+  <path d="M270 250 L350 220 Q400 245 450 220 L530 250 L620 350 L545 415 L505 360 L505 740 L295 740 L295 360 L255 415 L180 350 Z" fill="#222226" stroke="#52525B" stroke-width="4"/>
+  <circle cx="465" cy="345" r="7" fill="#DC2626"/>
+  <text x="400" y="855" text-anchor="middle" fill="#A1A1AA" font-family="Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="6">HEAVYWEIGHT TEE</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#E4E4E7"/>
+  <rect x="48" y="48" width="704" height="904" stroke="#D4D4D8" stroke-width="2"/>
+  <path d="M240 500 C240 350 560 350 560 500 L595 545 C470 570 330 570 205 545 Z" fill="#18181B" stroke="#09090B" stroke-width="4"/>
+  <circle cx="400" cy="430" r="10" fill="#DC2626"/>
+  <text x="400" y="855" text-anchor="middle" fill="#3F3F46" font-family="Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="6">STRUCTURED CAP</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#111113"/>
+  <rect x="60" y="60" width="1080" height="780" stroke="#27272A" stroke-width="2"/>
+  <circle cx="900" cy="300" r="180" fill="#DC2626" fill-opacity="0.16"/>
+  <text x="120" y="460" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="78" letter-spacing="-2">BUILT FOR</text>
+  <text x="120" y="550" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="78" letter-spacing="-2">EVERYDAY<tspan fill="#DC2626">.</tspan></text>
+</svg>

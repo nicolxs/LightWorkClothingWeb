@@ -3,6 +3,62 @@
   "id": "settings",
   "json": {
     "Main": {
+      "site_name": {
+        "config": {
+          "label": "Site Name",
+          "placeholder": "Lightwork Clothing"
+        },
+        "type": "Text"
+      },
+      "tagline": {
+        "config": {
+          "label": "Tagline",
+          "placeholder": "Minimalist streetwear, ordered directly via WhatsApp."
+        },
+        "type": "Text"
+      },
+      "announcement_bar": {
+        "config": {
+          "label": "Top Announcement Bar",
+          "placeholder": "Order via WhatsApp • No card required • Fast local delivery"
+        },
+        "type": "Text"
+      },
+      "whatsapp_number": {
+        "config": {
+          "label": "WhatsApp Business Number (international digits)",
+          "placeholder": "264814953446"
+        },
+        "type": "Text"
+      },
+      "instagram_url": {
+        "config": {
+          "label": "Instagram URL",
+          "placeholder": "https://instagram.com/lightworkclothing"
+        },
+        "type": "Text"
+      },
+      "tiktok_url": {
+        "config": {
+          "label": "TikTok URL",
+          "placeholder": "https://tiktok.com/@lightworkclothing"
+        },
+        "type": "Text"
+      },
+      "email": {
+        "config": {
+          "label": "Support Email",
+          "placeholder": "hello@lightworkclothing.com"
+        },
+        "type": "Text"
+      },
+      "location": {
+        "config": {
+          "label": "Location",
+          "placeholder": "Windhoek, Namibia"
+        },
+        "type": "Text"
+      },
       "slices": {
         "config": {
           "choices": {}

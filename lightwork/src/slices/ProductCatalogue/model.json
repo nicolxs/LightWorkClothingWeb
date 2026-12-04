@@ -45,6 +45,10 @@
           "type": "Text",
           "config": { "label": "Product name", "placeholder": "" }
         },
+        "category": {
+          "type": "Text",
+          "config": { "label": "Category", "placeholder": "Tees, Hoodies, Caps" }
+        },
         "price": {
           "type": "Number",
           "config": { "label": "Price (N$)", "placeholder": "" }
@@ -60,6 +64,26 @@
         "sku": {
           "type": "Text",
           "config": { "label": "SKU", "placeholder": "" }
+        },
+        "sizes": {
+          "type": "Text",
+          "config": { "label": "Sizes (comma-separated)", "placeholder": "S, M, L, XL" }
+        },
+        "badge": {
+          "type": "Text",
+          "config": { "label": "Badge", "placeholder": "New Drop" }
+        },
+        "description": {
+          "type": "Text",
+          "config": { "label": "Short description", "placeholder": "320gsm heavyweight cotton..." }
+        },
+        "product_link": {
+          "type": "Link",
+          "config": {
+            "label": "Product Page Link",
+            "select": "document",
+            "customtypes": ["product"]
+          }
         }
       }
     }

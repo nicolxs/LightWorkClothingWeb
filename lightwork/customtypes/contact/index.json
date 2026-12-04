@@ -3,6 +3,57 @@
   "id": "contact",
   "json": {
     "Main": {
+      "headline": {
+        "config": {
+          "label": "Headline",
+          "placeholder": "Get in Touch"
+        },
+        "type": "Text"
+      },
+      "subtitle": {
+        "config": {
+          "label": "Subtitle",
+          "placeholder": "Orders, sizing help, and general inquiries — we reply fastest on WhatsApp."
+        },
+        "type": "Text"
+      },
+      "whatsapp_display": {
+        "config": {
+          "label": "WhatsApp Display Number",
+          "placeholder": "081 495 3446"
+        },
+        "type": "Text"
+      },
+      "email": {
+        "config": {
+          "label": "Email Address",
+          "placeholder": "hello@lightworkclothing.com"
+        },
+        "type": "Text"
+      },
+      "location": {
+        "config": {
+          "label": "Location / Pickup Point",
+          "placeholder": "Windhoek, Namibia"
+        },
+        "type": "Text"
+      },
+      "business_hours": {
+        "config": {
+          "label": "Business Hours",
+          "placeholder": "Mon – Sat: 09:00 – 18:00"
+        },
+        "type": "Text"
+      },
+      "delivery_note": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Delivery & Payment Info",
+          "multi": "paragraph,strong,em",
+          "placeholder": "Explain how WhatsApp orders, EFT, eWallet, cash, and delivery work."
+        },
+        "type": "StructuredText"
+      },
       "slices": {
         "config": {
           "choices": {}

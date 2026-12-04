@@ -1,21 +1,23 @@
-import { cacheLife } from "next/cache";
-import { notFound } from "next/navigation";
-import { SliceZone } from "@prismicio/react";
-import { cacheTagPrismicPages, getPreviewRef } from "@prismicio/next";
-import { createClient } from "@/prismicio";
-import { components } from "@/slices";
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { getPreviewRef } from "@prismicio/next";
+import HomeView from "@/components/HomeView";
 
-export default async function Page() {
-	const page = await getPage(await getPreviewRef());
+export const metadata: Metadata = {
+  title: "Home",
+  description:
+    "Lightwork Clothing — Minimalist streetwear ordered directly via WhatsApp.",
+};
 
-	return <SliceZone slices={page.data.slices} components={components} />;
+async function HomePageContent() {
+  const previewRef = await getPreviewRef();
+  return <HomeView previewRef={previewRef} />;
 }
 
-async function getPage(ref?: string) {
-	"use cache";
-	cacheLife("max");
-	const client = createClient();
-	const page = await client.getSingle("home_page", { ref }).catch(() => notFound());
-	cacheTagPrismicPages([page]);
-	return page;
+export default function Page() {
+  return (
+    <Suspense fallback={<div className="min-h-[70vh] bg-neutral-950" />}>
+      <HomePageContent />
+    </Suspense>
+  );
 }

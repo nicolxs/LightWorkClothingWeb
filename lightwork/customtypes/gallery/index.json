@@ -3,6 +3,50 @@
   "id": "gallery",
   "json": {
     "Main": {
+      "headline": {
+        "config": {
+          "label": "Headline",
+          "placeholder": "Lookbook & Gallery"
+        },
+        "type": "Text"
+      },
+      "subtitle": {
+        "config": {
+          "label": "Subtitle",
+          "placeholder": "Latest drops, studio shoots, and community fits."
+        },
+        "type": "Text"
+      },
+      "photos": {
+        "config": {
+          "fields": {
+            "image": {
+              "config": {
+                "constraint": {},
+                "label": "Photo",
+                "thumbnails": []
+              },
+              "type": "Image"
+            },
+            "caption": {
+              "config": {
+                "label": "Caption",
+                "placeholder": "Look 01 — Heavyweight Tee"
+              },
+              "type": "Text"
+            },
+            "tag": {
+              "config": {
+                "label": "Collection / Tag",
+                "placeholder": "e.g. Drop 01, Studio, Street"
+              },
+              "type": "Text"
+            }
+          },
+          "label": "Gallery Photos"
+        },
+        "type": "Group"
+      },
       "slices": {
         "config": {
           "choices": {}

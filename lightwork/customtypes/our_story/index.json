@@ -3,9 +3,75 @@
   "id": "our_story",
   "json": {
     "Main": {
+      "eyebrow": {
+        "config": {
+          "label": "Eyebrow",
+          "placeholder": "About Lightwork"
+        },
+        "type": "Text"
+      },
+      "headline": {
+        "config": {
+          "label": "Headline",
+          "placeholder": "Crafted for everyday movement."
+        },
+        "type": "Text"
+      },
+      "lead": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Lead Paragraph",
+          "multi": "paragraph,strong,em",
+          "placeholder": "Introductory brand statement..."
+        },
+        "type": "StructuredText"
+      },
+      "hero_image": {
+        "config": {
+          "constraint": {},
+          "label": "Hero Image",
+          "thumbnails": []
+        },
+        "type": "Image"
+      },
+      "story_body": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Story Body",
+          "multi": "paragraph,heading2,heading3,strong,em,list-item",
+          "placeholder": "Tell the story of Lightwork Clothing..."
+        },
+        "type": "StructuredText"
+      },
+      "pillars": {
+        "config": {
+          "fields": {
+            "title": {
+              "config": {
+                "label": "Pillar Title",
+                "placeholder": "e.g. Heavyweight Fabrics"
+              },
+              "type": "Text"
+            },
+            "description": {
+              "config": {
+                "label": "Pillar Description",
+                "placeholder": "Short description..."
+              },
+              "type": "Text"
+            }
+          },
+          "label": "Brand Pillars"
+        },
+        "type": "Group"
+      },
       "slices": {
         "config": {
-          "choices": {}
+          "choices": {
+            "hero_section": {
+              "type": "SharedSlice"
+            }
+          }
         },
         "fieldset": "Slice Zone",
         "type": "Slices"

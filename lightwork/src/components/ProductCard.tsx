@@ -1,69 +1,168 @@
 "use client";
 
 import { useState } from "react";
-import type { Content } from "@prismicio/client";
+import Link from "next/link";
 import { PrismicNextImage } from "@prismicio/next";
-
+import { useCart } from "@/context/CartContext";
+import type { StoreProduct } from "@/types/store";
 import { buildWhatsAppOrderUrl, formatPrice } from "@/utils/whatsapp";
 
-const SIZES = ["S", "M", "L", "XL"] as const;
-type Size = (typeof SIZES)[number];
-
-type ProductItem = Content.ProductCatalogueSliceDefaultItem;
-
 interface ProductCardProps {
-  item: ProductItem;
-  isBlackFriday: boolean;
+  product: StoreProduct;
+  isBlackFriday?: boolean;
+  onQuickView?: (product: StoreProduct) => void;
 }
 
-export default function ProductCard({ item, isBlackFriday }: ProductCardProps) {
-  const [selectedSize, setSelectedSize] = useState<Size | null>(null);
+export default function ProductCard({
+  product,
+  isBlackFriday = false,
+  onQuickView,
+}: ProductCardProps) {
+  const sizes = product.sizes.length > 0 ? product.sizes : ["S", "M", "L", "XL"];
+  const [selectedSize, setSelectedSize] = useState<string | null>(
+    sizes.length === 1 ? sizes[0] : null,
+  );
+  const [addedFlash, setAddedFlash] = useState(false);
 
-  const name = item.product_name ?? "Untitled product";
-  const price = item.price;
-  const salePrice = item.sale_price;
+  const { addItem, settings } = useCart();
 
-  // A sale price only counts during Black Friday mode, and only if it is a real discount.
+  const saleActive = isBlackFriday || product.isOnSale;
   const hasSale =
-    isBlackFriday &&
-    typeof salePrice === "number" &&
-    typeof price === "number" &&
-    salePrice < price;
+    saleActive &&
+    typeof product.salePrice === "number" &&
+    typeof product.price === "number" &&
+    product.salePrice < product.price;
 
-  const finalPrice: number | null = hasSale ? salePrice : price;
+  const finalPrice: number | null = hasSale ? product.salePrice : product.price;
+  const imageUrl = product.image?.url ?? product.fallbackImageUrl ?? null;
 
-  const orderUrl = selectedSize
-    ? buildWhatsAppOrderUrl({
-        name,
-        size: selectedSize,
-        price: finalPrice,
-        originalPrice: hasSale ? price : null,
-        sku: item.sku,
-      })
+  const quickOrderUrl = selectedSize
+    ? buildWhatsAppOrderUrl(
+        {
+          name: product.name,
+          size: selectedSize,
+          price: finalPrice,
+          originalPrice: hasSale ? product.price : null,
+          sku: product.sku,
+        },
+        settings.whatsappNumber,
+      )
     : null;
 
-  return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white">
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-100">
+  const handleAddToBag = () => {
+    if (!selectedSize || !product.inStock) return;
+    addItem({
+      id: product.id,
+      name: product.name,
+      size: selectedSize,
+      price: finalPrice,
+      originalPrice: hasSale ? product.price : null,
+      sku: product.sku,
+      imageUrl,
+      imageAlt: product.image?.alt ?? product.name,
+      uid: product.uid,
+    });
+    setAddedFlash(true);
+    window.setTimeout(() => setAddedFlash(false), 1200);
+  };
+
+  const mediaContent = (
+    <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-100">
+      {product.image?.url ? (
         <PrismicNextImage
-          field={item.image}
+          field={product.image}
           fill
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
           fallbackAlt=""
         />
+      ) : imageUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={imageUrl}
+          alt={product.name}
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+        />
+      ) : (
+        <div className="flex h-full w-full items-center justify-center bg-neutral-900 text-xs font-bold uppercase tracking-widest text-neutral-500">
+          Lightwork
+        </div>
+      )}
 
-        {isBlackFriday && (
-          <span className="absolute left-2 top-2 rounded bg-black px-2 py-1 text-xs font-semibold text-white">
-            Black Friday Sale
+      {/* Top Badges */}
+      <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
+        {!product.inStock ? (
+          <span className="rounded bg-neutral-900/90 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+            Sold Out
           </span>
-        )}
+        ) : hasSale ? (
+          <span className="rounded bg-red-600 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+            {isBlackFriday ? "Black Friday" : "Sale"}
+          </span>
+        ) : product.badge ? (
+          <span className="rounded bg-neutral-950/90 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+            {product.badge}
+          </span>
+        ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-3 sm:p-4">
+      {onQuickView && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onQuickView(product);
+          }}
+          className="absolute bottom-2.5 right-2.5 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-neutral-950 opacity-0 shadow-sm transition group-hover:opacity-100 focus:opacity-100"
+        >
+          Quick View
+        </button>
+      )}
+    </div>
+  );
+
+  return (
+    <article className="group flex flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white transition hover:border-neutral-400">
+      {product.uid ? (
+        <Link href={`/product/${product.uid}`} className="block">
+          {mediaContent}
+        </Link>
+      ) : onQuickView ? (
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={() => onQuickView(product)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onQuickView(product);
+            }
+          }}
+          className="cursor-pointer"
+        >
+          {mediaContent}
+        </div>
+      ) : (
+        mediaContent
+      )}
+
+      <div className="flex flex-1 flex-col gap-3 p-3.5 sm:p-4">
         <div>
-          <h3 className="text-sm font-medium text-neutral-900 sm:text-base">
-            {name}
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-400">
+            {product.category}
+          </p>
+          <h3 className="mt-0.5 text-sm font-semibold text-neutral-950 sm:text-base">
+            {product.uid ? (
+              <Link
+                href={`/product/${product.uid}`}
+                className="transition hover:text-red-600"
+              >
+                {product.name}
+              </Link>
+            ) : (
+              product.name
+            )}
           </h3>
 
           <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-sm">
@@ -71,42 +170,45 @@ export default function ProductCard({ item, isBlackFriday }: ProductCardProps) {
               <span className="text-neutral-500">Ask for price</span>
             ) : hasSale ? (
               <>
-                <span className="font-semibold text-neutral-900">
+                <span className="font-bold text-red-600">
                   <span className="sr-only">Sale price: </span>
                   {formatPrice(finalPrice)}
                 </span>
-                <s className="text-neutral-500">
+                <s className="text-xs text-neutral-400">
                   <span className="sr-only">Original price: </span>
-                  {formatPrice(price as number)}
+                  {formatPrice(product.price as number)}
                 </s>
               </>
             ) : (
-              <span className="font-semibold text-neutral-900">
+              <span className="font-bold text-neutral-950">
                 {formatPrice(finalPrice)}
               </span>
             )}
           </p>
         </div>
 
+        {/* Size Selector */}
         <div
           role="radiogroup"
-          aria-label={`Select a size for ${name}`}
-          className="grid grid-cols-4 gap-2"
+          aria-label={`Select a size for ${product.name}`}
+          className={`grid gap-1.5 ${
+            sizes.length === 1 ? "grid-cols-1" : "grid-cols-4"
+          }`}
         >
-          {SIZES.map((size) => {
+          {sizes.map((size) => {
             const isSelected = size === selectedSize;
-
             return (
               <button
                 key={size}
                 type="button"
                 role="radio"
                 aria-checked={isSelected}
+                disabled={!product.inStock}
                 onClick={() => setSelectedSize(size)}
-                className={`min-h-11 rounded border text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${
+                className={`min-h-9 rounded border text-xs font-semibold uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 disabled:opacity-40 ${
                   isSelected
-                    ? "border-neutral-900 bg-neutral-900 text-white"
-                    : "border-neutral-300 bg-white text-neutral-900 hover:border-neutral-900"
+                    ? "border-neutral-950 bg-neutral-950 text-white"
+                    : "border-neutral-300 bg-white text-neutral-800 hover:border-neutral-950"
                 }`}
               >
                 {size}
@@ -115,24 +217,42 @@ export default function ProductCard({ item, isBlackFriday }: ProductCardProps) {
           })}
         </div>
 
-        {orderUrl ? (
-          <a
-            href={orderUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-auto inline-flex min-h-11 items-center justify-center rounded bg-emerald-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
-          >
-            Order via WhatsApp
-          </a>
-        ) : (
+        {/* Actions: Add to Bag + Quick WhatsApp Order */}
+        <div className="mt-auto flex flex-col gap-2 pt-1">
           <button
             type="button"
-            disabled
-            className="mt-auto inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded bg-emerald-600/40 px-4 text-sm font-semibold text-white"
+            disabled={!selectedSize || !product.inStock}
+            onClick={handleAddToBag}
+            className={`inline-flex min-h-10 w-full items-center justify-center rounded px-3 text-xs font-bold uppercase tracking-wider transition ${
+              !product.inStock
+                ? "cursor-not-allowed bg-neutral-200 text-neutral-500"
+                : !selectedSize
+                  ? "cursor-not-allowed bg-neutral-200 text-neutral-500"
+                  : addedFlash
+                    ? "bg-emerald-600 text-white"
+                    : "bg-neutral-950 text-white hover:bg-neutral-800"
+            }`}
           >
-            Select a size to order
+            {!product.inStock
+              ? "Sold Out"
+              : !selectedSize
+                ? "Select a size"
+                : addedFlash
+                  ? "Added to Bag"
+                  : "Add to Bag"}
           </button>
-        )}
+
+          {quickOrderUrl && product.inStock && (
+            <a
+              href={quickOrderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded border border-emerald-600/30 bg-emerald-50 px-3 text-[11px] font-bold uppercase tracking-wider text-emerald-800 transition hover:bg-emerald-600 hover:text-white"
+            >
+              Quick Order on WhatsApp
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
